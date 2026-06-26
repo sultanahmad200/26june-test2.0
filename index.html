@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora Portfolio dApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"
+      defer
+    ></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-aura page-aura-left"></div>
+    <div class="page-aura page-aura-right"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="app-stage">
+      <section class="app-shell">
+        <header class="topbar glass-panel">
+          <div class="brand-block">
+            <div class="brand-mark">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <p class="eyebrow">Web3 Portfolio</p>
+              <h1>Nexora Vault</h1>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-stack">
+          <section class="connect-screen glass-panel" id="login-screen">
+            <div class="connect-copy">
+              <span class="section-chip">Secure Entry</span>
+              <h2>Connect your wallet and step into a live neon portfolio.</h2>
+              <p>
+                Track holdings, monitor token movement, and launch trades from a
+                single animated command center built for modern DeFi workflows.
+              </p>
+
+              <div class="wallet-cluster">
+                <button class="wallet-pill active">MetaMask</button>
+                <button class="wallet-pill">WalletConnect</button>
+                <button class="wallet-pill">Coinbase</button>
+                <button class="wallet-pill">Phantom</button>
+              </div>
+
+              <div class="connect-actions">
+                <button class="primary-btn" id="connect-btn" type="button">Connect Wallet</button>
+                <button class="ghost-btn" id="demo-btn" type="button">View Demo Portfolio</button>
+              </div>
+
+              <ul class="trust-row">
+                <li>End-to-end encrypted sessions</li>
+                <li>Multi-chain overview</li>
+                <li>Trade-ready interface</li>
+              </ul>
+            </div>
+
+            <div class="connect-visual">
+              <div class="orbital-ring ring-1"></div>
+              <div class="orbital-ring ring-2"></div>
+              <div class="orbital-ring ring-3"></div>
+              <div class="wallet-core glass-panel">
+                <div class="wallet-core-icon"></div>
+                <p>Wallet Sync</p>
+                <span>Awaiting authorization</span>
+              </div>
+              <div class="floating-stat glass-panel stat-top">
+                <span>Live Chains</span>
+                <strong>12 Networks</strong>
+              </div>
+              <div class="floating-stat glass-panel stat-bottom">
+                <span>24h Portfolio Flow</span>
+                <strong>+$1,842.64</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-screen" id="dashboard">
+            <aside class="sidebar glass-panel">
+              <div class="sidebar-brand">
+                <div class="brand-mark mini">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div>
+                  <p>Nexora</p>
+                  <span>Portfolio Suite</span>
+                </div>
+              </div>
+
+              <nav class="sidebar-nav">
+                <a class="nav-item active" href="#">Dashboard</a>
+                <a class="nav-item" href="#">Portfolio</a>
+                <a class="nav-item" href="#">Tokens</a>
+                <a class="nav-item" href="#">History</a>
+                <a class="nav-item" href="#">Trade</a>
+                <a class="nav-item" href="#">Settings</a>
+              </nav>
+
+              <div class="sidebar-card glass-panel">
+                <span>Connected</span>
+                <strong id="wallet-address">0x2A3...4D92</strong>
+                <button class="ghost-btn" id="manage-wallet-btn" type="button">Manage Wallet</button>
+              </div>
+            </aside>
+
+            <div class="dashboard-main">
+              <section class="page-view page-view-home is-active" data-view="home">
+                <header class="dashboard-top glass-panel">
+                <div>
+                  <p class="eyebrow">Portfolio Command</p>
+                  <h2>Dashboard Overview</h2>
+                </div>
+                <div class="dashboard-actions">
+                  <button class="icon-btn" id="network-badge" type="button">Monad Mainnet</button>
+                  <button class="icon-btn" type="button">Alerts</button>
+                  <button class="primary-btn small" id="focus-transfer-btn" type="button">New Transfer</button>
+                </div>
+                </header>
+
+              <section class="hero-grid hero-grid-home">
+                <article class="balance-card glass-panel">
+                  <div class="card-heading">
+                    <span>Portfolio Balance</span>
+                    <span class="status-dot">Live</span>
+                  </div>
+                  <h3 id="total-balance">$24,650.75</h3>
+                  <p class="gain-text">+$1,250.45 • +5.34% today</p>
+
+                  <div class="chart-panel">
+                    <div class="chart-line"></div>
+                    <div class="chart-fade"></div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-box">
+                      <span>Assets</span>
+                      <strong>12</strong>
+                    </div>
+                    <div class="metric-box">
+                      <span>Best Performer</span>
+                      <strong>ARB +12.4%</strong>
+                    </div>
+                    <div class="metric-box">
+                      <span>Monthly PnL</span>
+                      <strong>+$4,250.75</strong>
+                    </div>
+                  </div>
+                </article>
+
+              </section>
+
+              <section class="market-strip glass-panel" id="market-charts">
+                <div class="section-head">
+                  <h3>Live Markets</h3>
+                  <a href="#" id="refresh-markets">Refresh</a>
+                </div>
+
+                <div class="market-grid">
+                  <article class="market-card" data-market-card="bitcoin">
+                    <div class="market-card-head">
+                      <div>
+                        <span>BTC</span>
+                        <strong>Bitcoin</strong>
+                      </div>
+                      <small data-market-change>--</small>
+                    </div>
+                    <p data-market-price>$0.00</p>
+                    <svg viewBox="0 0 240 72" preserveAspectRatio="none" aria-hidden="true">
+                      <g data-candle-layer></g>
+                    </svg>
+                  </article>
+
+                  <article class="market-card" data-market-card="monad">
+                    <div class="market-card-head">
+                      <div>
+                        <span>MON</span>
+                        <strong>Monad</strong>
+                      </div>
+                      <small data-market-change>--</small>
+                    </div>
+                    <p data-market-price>$0.00</p>
+                    <svg viewBox="0 0 240 72" preserveAspectRatio="none" aria-hidden="true">
+                      <g data-candle-layer></g>
+                    </svg>
+                  </article>
+
+                  <article class="market-card" data-market-card="ethereum">
+                    <div class="market-card-head">
+                      <div>
+                        <span>ETH</span>
+                        <strong>Ethereum</strong>
+                      </div>
+                      <small data-market-change>--</small>
+                    </div>
+                    <p data-market-price>$0.00</p>
+                    <svg viewBox="0 0 240 72" preserveAspectRatio="none" aria-hidden="true">
+                      <g data-candle-layer></g>
+                    </svg>
+                  </article>
+
+                  <article class="market-card" data-market-card="solana">
+                    <div class="market-card-head">
+                      <div>
+                        <span>SOL</span>
+                        <strong>Solana</strong>
+                      </div>
+                      <small data-market-change>--</small>
+                    </div>
+                    <p data-market-price>$0.00</p>
+                    <svg viewBox="0 0 240 72" preserveAspectRatio="none" aria-hidden="true">
+                      <g data-candle-layer></g>
+                    </svg>
+                  </article>
+
+                </div>
+              </section>
+
+              </section>
+
+              <section class="page-view page-view-tokens" data-view="tokens">
+                <header class="dashboard-top glass-panel">
+                  <div>
+                    <p class="eyebrow">Asset Inventory</p>
+                    <h2>Tokens Workspace</h2>
+                  </div>
+                  <div class="dashboard-actions">
+                    <button class="icon-btn" type="button">Allocation</button>
+                    <button class="icon-btn" type="button">Watchlist</button>
+                    <button class="primary-btn small" id="tokens-refresh-btn" type="button">Refresh Tokens</button>
+                  </div>
+                </header>
+
+                <section class="content-grid content-grid-tokens">
+                  <article class="token-card glass-panel">
+                    <div class="section-head">
+                      <h3>Token List</h3>
+                      <a href="#">View all</a>
+                    </div>
+
+                    <div class="token-table">
+                      <div class="table-row table-head">
+                        <span>Asset</span>
+                        <span>Price</span>
+                        <span>Holdings</span>
+                        <span>Change</span>
+                      </div>
+
+                      <div class="table-row">
+                        <div class="asset-cell">
+                          <span class="token-icon eth"></span>
+                          <div>
+                            <strong>Wrapped Monad</strong>
+                            <small>WMON</small>
+                          </div>
+                        </div>
+                        <span>$3,752.45</span>
+                        <span>2.4500 WMON</span>
+                        <span class="up">+3.25%</span>
+                      </div>
+
+                      <div class="table-row">
+                        <div class="asset-cell">
+                          <span class="token-icon btc"></span>
+                          <div>
+                            <strong>Bitcoin</strong>
+                            <small>BTC</small>
+                          </div>
+                        </div>
+                        <span>$67,890.12</span>
+                        <span>0.085 BTC</span>
+                        <span class="up">+2.15%</span>
+                      </div>
+
+                      <div class="table-row">
+                        <div class="asset-cell">
+                          <span class="token-icon arb"></span>
+                          <div>
+                            <strong>Arbitrum</strong>
+                            <small>ARB</small>
+                          </div>
+                        </div>
+                        <span>$1.28</span>
+                        <span>1,250 ARB</span>
+                        <span class="up">+4.78%</span>
+                      </div>
+
+                      <div class="table-row">
+                        <div class="asset-cell">
+                          <span class="token-icon link"></span>
+                          <div>
+                            <strong>Chainlink</strong>
+                            <small>LINK</small>
+                          </div>
+                        </div>
+                        <span>$18.45</span>
+                        <span>82 LINK</span>
+                        <span class="up">+6.25%</span>
+                      </div>
+                    </div>
+                  </article>
+                </section>
+              </section>
+
+              <section class="page-view page-view-history" data-view="history">
+                <header class="dashboard-top glass-panel">
+                  <div>
+                    <p class="eyebrow">Execution & Records</p>
+                    <h2>History Workspace</h2>
+                  </div>
+                  <div class="dashboard-actions">
+                    <button class="icon-btn" type="button">Live Activity</button>
+                    <button class="icon-btn" type="button">Filters</button>
+                    <button class="primary-btn small" id="history-refresh-btn" type="button">Refresh History</button>
+                  </div>
+                </header>
+
+                <section class="history-layout">
+                  <article class="quick-actions glass-panel">
+                    <div class="tabs">
+                      <button class="tab active" type="button">Send</button>
+                      <button class="tab" type="button">Trade</button>
+                      <button class="tab" type="button">Bridge</button>
+                    </div>
+
+                    <form class="trade-form" id="send-form">
+                      <label>
+                        <span>Amount</span>
+                        <input
+                          type="text"
+                          id="send-amount"
+                          name="amount"
+                          inputmode="decimal"
+                          placeholder="0.0500"
+                        />
+                      </label>
+                      <label>
+                        <span>Asset</span>
+                        <input type="text" id="send-asset" name="asset" value="ETH" readonly />
+                      </label>
+                      <label>
+                        <span>Recipient</span>
+                        <input
+                          type="text"
+                          id="recipient"
+                          name="recipient"
+                          placeholder="0x... recipient wallet"
+                          autocomplete="off"
+                        />
+                      </label>
+
+                      <div class="form-meta">
+                        <div>
+                          <span>Rate</span>
+                          <strong>1 ETH = 1,875.12 USDC</strong>
+                        </div>
+                        <div>
+                          <span>Fee</span>
+                          <strong>$2.45</strong>
+                        </div>
+                      </div>
+
+                      <button class="primary-btn wide" id="send-submit-btn" type="submit">
+                        Send Native Token
+                      </button>
+                    </form>
+                  </article>
+
+                  <article class="history-card glass-panel">
+                  <div class="section-head">
+                    <h3>Transaction History</h3>
+                    <a href="#">Export</a>
+                  </div>
+
+                  <div class="history-list">
+                    <div class="history-item">
+                      <div class="history-icon receive"></div>
+                      <div>
+                        <strong>Received ETH</strong>
+                        <small>0x8a2f...6d4e • 2m ago</small>
+                      </div>
+                      <span class="up">+1.250 ETH</span>
+                    </div>
+
+                    <div class="history-item">
+                      <div class="history-icon swap"></div>
+                      <div>
+                        <strong>Swap ETH to USDC</strong>
+                        <small>Route optimized • 15m ago</small>
+                      </div>
+                      <span class="up">+1,875.12 USDC</span>
+                    </div>
+
+                    <div class="history-item">
+                      <div class="history-icon send"></div>
+                      <div>
+                        <strong>Sent ETH</strong>
+                        <small>0x07c8...a3b1 • 1h ago</small>
+                      </div>
+                      <span class="down">-0.250 ETH</span>
+                    </div>
+
+                    <div class="history-item">
+                      <div class="history-icon receive"></div>
+                      <div>
+                        <strong>Received ARB</strong>
+                        <small>0x9f1e...b2c4 • 3h ago</small>
+                      </div>
+                      <span class="up">+2,500 ARB</span>
+                    </div>
+                  </div>
+                  </article>
+                </section>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
